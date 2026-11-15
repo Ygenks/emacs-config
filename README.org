@@ -2293,6 +2293,9 @@ Search and manage bibliographies in Emacs.
                          "\\documentclass\{scrlttr2\}
                           \\usepackage[hidelinks,unicode]{hyperref}
                         [NO-DEFAULT-PACKAGES]")))
+      (setq org-babel-load-languages                       '((emacs-lisp . t)
+                                                             (org        . t)
+                                                             (ledger     . t)))
 
 
       :custom
@@ -2314,11 +2317,8 @@ Search and manage bibliographies in Emacs.
                                                         ("SUSPENDED" . (:foreground "magenta3"
                                                                         :weight bold))))
 
-      (add-to-list 'org-export-backends 'beamer)
+      (add-to-list 'org-export-backends 'beamer))
 
-      (org-babel-load-languages                       '((emacs-lisp . t)
-                                                        (org        . t)
-                                                        (ledger     . t))))
 #+end_src
 
 ** .dir-locals.el example file

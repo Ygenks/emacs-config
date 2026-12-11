@@ -672,7 +672,6 @@ A library for inserting Developer icons
       (projectile-mode 1)
 
       :custom
-      (projectile-completion-system                     'helm)
       (projectile-switch-project-action                 'helm-projectile)
       (projectile-enable-caching                        t)
       :config

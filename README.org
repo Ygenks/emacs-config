@@ -1021,7 +1021,7 @@ Increment and decrement numbers in Emacs.
       :after (:any company)
       :bind (("C-c +" . #'evil-numbers/inc-at-pt)
              ("C-c -" . #'evil-numbers/dec-at-pt)
-
+             :package org
              :map org-mode-map
              ("C-c +" . #'evil-numbers/inc-at-pt)
              ("C-c -" . #'evil-numbers/dec-at-pt)))
@@ -3201,7 +3201,6 @@ Rudimentary Roam replica with Org-mode.
       <<org-roam-ui-usepkg>>
       <<org-roam-bibtex-usepkg>>
 
-      (require 'org-roam-protocol)
 
       (add-to-list 'safe-local-variable-values '(org-roam-db-autosync-mode . t))
 
@@ -3210,7 +3209,12 @@ Rudimentary Roam replica with Org-mode.
 
       :custom
       (org-roam-completion-system      'helm)
-      (org-roam-tag-sources            '(prop last-directory)))
+      (org-roam-tag-sources            '(prop last-directory))
+
+      :config
+      (require 'org-roam-protocol))
+
+
 #+end_src
 
 *** [[https://github.com/org-roam/org-roam-ui][org-roam-ui]]
@@ -4348,6 +4352,7 @@ Prerequisites:
 #+begin_src emacs-lisp :tangle no :noweb-ref lsp-pyright-usepkg
   (use-package lsp-pyright
       :straight t
+      :defer t
       :config
       (setq lsp-pyright-langserver-command "basedpyright"))
 #+end_src
